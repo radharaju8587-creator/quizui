@@ -1,0 +1,74 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "QuizUi API",
+    "version": "1.0.0",
+    "description": "Auto-generated minimal docs for the QuizUi CRUD API"
+  },
+  "servers": [
+    { "url": "http://localhost:4000" }
+  ],
+  "components": {
+    "schemas": {
+      "Competition": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "title": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      },
+      "Team": { "type": "object", "properties": { "id": { "type": "integer" }, "competition_id": { "type": "integer" }, "name": { "type": "string" } } },
+      "Participant": { "type": "object", "properties": { "id": { "type": "integer" }, "competition_id": { "type": "integer" }, "team_id": { "type": "integer" }, "display_name": { "type": "string" } } },
+      "Category": { "type": "object", "properties": { "id": { "type": "integer" }, "title": { "type": "string" }, "description": { "type": "string" } } },
+      "Question": { "type": "object", "properties": { "id": { "type": "integer" }, "category_id": { "type": "integer" }, "text": { "type": "string" }, "image_url": { "type": "string" }, "position": { "type": "integer" } } },
+      "Option": { "type": "object", "properties": { "id": { "type": "integer" }, "question_id": { "type": "integer" }, "label": { "type": "string" }, "text": { "type": "string" }, "is_correct": { "type": "boolean" } } },
+      "Submission": { "type": "object", "properties": { "id": { "type": "integer" }, "participant_id": { "type": "integer" }, "question_id": { "type": "integer" }, "option_id": { "type": "integer" } } },
+      "Admin": { "type": "object", "properties": { "id": { "type": "integer" }, "username": { "type": "string" }, "password_hash": { "type": "string" } } },
+      "Upload": { "type": "object", "properties": { "id": { "type": "integer" }, "filename": { "type": "string" }, "uploader": { "type": "string" } } }
+    }
+  },
+  "paths": {
+    "/api/competitions": {
+      "get": {
+        "summary": "List competitions",
+        "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Competition" } } } } }
+      },
+      "post": {
+        "summary": "Create competition",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Competition" } } } },
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/api/competitions/{id}": {
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+      "get": { "summary": "Get competition by id", "responses": { "200": { "description": "OK" } } },
+      "put": { "summary": "Update competition", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Competition" } } } }, "responses": { "200": { "description": "Updated" } } },
+      "delete": { "summary": "Delete competition", "responses": { "200": { "description": "Deleted" } } }
+    },
+
+    "/api/teams": {"get": {"summary": "List teams","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create team","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Team"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/teams/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get team by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update team","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Team"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete team","responses": {"200": {"description": "Deleted"}}}},
+
+    "/api/participants": {"get": {"summary": "List participants","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create participant","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Participant"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/participants/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get participant by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update participant","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Participant"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete participant","responses": {"200": {"description": "Deleted"}}}},
+
+    "/api/categories": {"get": {"summary": "List categories","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create category","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Category"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/categories/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get category by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update category","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Category"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete category","responses": {"200": {"description": "Deleted"}}}},
+
+    "/api/questions": {"get": {"summary": "List questions","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create question","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Question"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/questions/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get question by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update question","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Question"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete question","responses": {"200": {"description": "Deleted"}}}},
+
+    "/api/options": {"get": {"summary": "List options","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create option","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Option"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/options/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get option by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update option","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Option"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete option","responses": {"200": {"description": "Deleted"}}}},
+
+    "/api/submissions": {"get": {"summary": "List submissions","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create submission","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Submission"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/submissions/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get submission by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update submission","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Submission"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete submission","responses": {"200": {"description": "Deleted"}}}},
+
+    "/api/admins": {"get": {"summary": "List admins","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create admin","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Admin"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/admins/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get admin by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update admin","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Admin"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete admin","responses": {"200": {"description": "Deleted"}}}},
+
+    "/api/uploads": {"get": {"summary": "List uploads","responses": {"200": {"description": "OK"}}},"post": {"summary": "Create upload","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Upload"}}}},"responses": {"201": {"description": "Created"}}}},
+    "/api/uploads/{id}": {"parameters": [{"name": "id","in": "path","required": true,"schema": {"type": "string"}}],"get": {"summary": "Get upload by id","responses": {"200": {"description": "OK"}}},"put": {"summary": "Update upload","requestBody": {"required": true,"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Upload"}}}},"responses": {"200": {"description": "Updated"}}},"delete": {"summary": "Delete upload","responses": {"200": {"description": "Deleted"}}}}
+  }
+}
